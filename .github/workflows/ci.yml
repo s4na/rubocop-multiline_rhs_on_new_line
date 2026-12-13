@@ -9,6 +9,9 @@ jobs:
   test:
     name: RSpec (Ruby ${{ matrix.ruby }})
     runs-on: ubuntu-latest
+    # Bundler 2.4.22 from the lockfile uses a Pathname constant removed on Ruby head.
+    env:
+      BUNDLE_VERSION: ${{ matrix.ruby == 'head' && 'system' || 'lockfile' }}
     strategy:
       fail-fast: false
       matrix:
@@ -26,6 +29,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby }}
+          bundler: ${{ matrix.ruby == 'head' && 'default' || 'Gemfile.lock' }}
           bundler-cache: true
       - name: Run tests
         run: bundle exec rspec
