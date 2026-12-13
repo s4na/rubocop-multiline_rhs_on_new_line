@@ -77,6 +77,8 @@ module RuboCop
         def check(node)
           return unless offense?(node)
 
+          return add_offense(node.loc.operator) if multiline_literal?(node.children.last)
+
           add_offense(node.loc.operator) do |corrector|
             autocorrect(corrector, node)
           end
@@ -91,6 +93,14 @@ module RuboCop
           return false unless rhs_loc
 
           rhs_loc.line < rhs_loc.last_line && rhs_loc.line == node.loc.operator.line
+        end
+
+        # Reindenting a continuation line can change the literal's value.
+        # A heredoc's expression range covers only its opening token.
+        def multiline_literal?(rhs)
+          rhs.each_descendant(:str, :dstr, :xstr, :sym, :dsym, :regexp).any? do |literal|
+            literal.multiline? || literal.loc.respond_to?(:heredoc_body)
+          end
         end
 
         def autocorrect(corrector, node)

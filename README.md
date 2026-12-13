@@ -104,7 +104,8 @@ hoge = foo ? bar : baz
   columns, expanding tabs using `Layout/IndentationWidth` as the tab stop size
   (default: 2). Leading tabs in autocorrected lines are replaced with spaces.
   Projects using tab indentation may see tab characters converted to spaces in
-  the corrected output.
+  the corrected output. Assignments containing multiline strings or heredocs
+  are reported without autocorrection to preserve literal contents.
 
 ## License
 

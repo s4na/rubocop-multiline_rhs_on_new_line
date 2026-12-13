@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Report assignments with nested multiline literals or heredocs without
+  autocorrection to avoid changing their contents.
+
 - Fix `NoMethodError` crash when `or_asgn` (`||=`), `and_asgn` (`&&=`),
   `op_asgn` (`+=` etc.), or `for` loop variables produce `lvasgn` nodes
   whose `children.last` is a Symbol instead of an AST node
