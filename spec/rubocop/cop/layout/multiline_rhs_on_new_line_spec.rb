@@ -23,6 +23,31 @@ RSpec.describe RuboCop::Cop::Layout::MultilineRhsOnNewLine, :config do
     RUBY
   end
 
+  it "reports the assignment without changing a multiline string" do
+    expect_offense(<<~RUBY)
+      text = if ready
+           ^ Put the right-hand side of a multiline assignment on a new line after `=`.
+               "first
+               second"
+             end
+    RUBY
+
+    expect_no_corrections
+  end
+
+  it "reports the assignment without changing a heredoc body" do
+    expect_offense(<<~RUBY)
+      text = if ready
+           ^ Put the right-hand side of a multiline assignment on a new line after `=`.
+               <<-TEXT
+               keep these spaces
+               TEXT
+             end
+    RUBY
+
+    expect_no_corrections
+  end
+
   # 2. multiline unless on the same line as `=` -> offense
   it "registers an offense when multiline unless is on the same line as =" do
     expect_offense(<<~RUBY)
