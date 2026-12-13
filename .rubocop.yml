@@ -1,6 +1,6 @@
 AllCops:
   NewCops: enable
-  # Minimum supported Ruby version (development uses 4.0.1)
+  # Minimum supported Ruby version
   TargetRubyVersion: 2.7
   SuggestExtensions: false
   Exclude:

@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Use Ruby 4.0.10 for development, test stable Ruby 4.0 alongside Ruby head,
+  and update CI to actions/checkout v7.0.1.
+
 - Avoid per-iteration array allocation in `visual_width_of_leading`
 - Add rationale for `casgn`/`masgn` exclusion to cop documentation
 - Set `SafeAutoCorrect: true` now that autocorrect handles tab indentation
